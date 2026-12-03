@@ -1,0 +1,27 @@
+import os
+
+from persegi.core import hitung_keliling, hitung_luas
+
+
+def tampilkan_submenu() -> None:
+    while True:
+        print("Kalkulator Persegi")
+        print("------------------")
+        print("1. Hitung Keliling")
+        print("2. Hitung Luas")
+        print("0. Kembali")
+
+        pilihan: int = int(input("Masukkan opsi: "))
+
+        match pilihan:
+            case 1:
+                sisi: float = float(input("Masukkan nilai sisi: "))
+                print(f"Keliling Persegi = {hitung_keliling(sisi)}")
+            case 2:
+                sisi: float = float(input("Masukkan nilai sisi: "))
+                print(f"Luas Persegi = {hitung_luas(sisi)}")
+            case 0:
+                os.system("cls")
+                break
+            case _:
+                print("Pilihan tidak sesuai. Silakan ulangi lagi.")
